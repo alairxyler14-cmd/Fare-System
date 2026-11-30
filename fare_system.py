@@ -1,6 +1,6 @@
 # CS3 Pair Assessment: Fare System
-# Authors: (write your full names here)
-# Section: (write your section here)
+# Authors: Xyler Aironn P. Alair
+# Section: 9-Sodium
 
 from abc import ABC, abstractmethod
 class Vehicle(ABC):
@@ -15,7 +15,7 @@ class Vehicle(ABC):
   def get_capacity(self):
     return self.__capacity
   def set_capacity(self, capacity):
-    if capacity > 0:
+    if capacity > 0 and capacity % 1 == 0:
       self.__capacity = capacity
     else:
       print("Invalid capacity.")
@@ -29,5 +29,31 @@ class Vehicle(ABC):
     pass
   
   # ===== Jeepney class (Developer A) =====
+
+class Jeepney(Vehicle):
+  def __init__(self, plate_number, capacity, route):
+    super().__init__(plate_number, capacity)
+    self.__route = route
+
+  def compute_fare(self, distance_km):
+    fare = 0
+    if distance_km > 4:
+      fare += 13
+      for i in range(int(distance_km) - 4):
+        fare += 1.80
+    else:
+      fare += 13
+    return fare
+
+  def set_route(self, route):
+    self.__route = route
+
+  def get_route(self):
+    return self.__route
+
+  def describe(self):
+    return f"Jeepney {self.get_plate_number()} | Route: {self.get_route()} | Seats: {self.get_capacity()}"
+    
+
   # ===== Tricycle class (Developer B) =====
   # ===== Test code (Part 6 only) =====
