@@ -1,5 +1,5 @@
 # CS3 Pair Assessment: Fare System
-# Authors: Xyler Aironn P. Alair
+# Authors: Xyler Aironn P. Alair, Jia Angeline Untal
 # Section: 9-Sodium
 
 from abc import ABC, abstractmethod
@@ -56,4 +56,29 @@ class Jeepney(Vehicle):
     
 
   # ===== Tricycle class (Developer B) =====
-  # ===== Test code (Part 6 only) =====
+
+class Tricycle(Vehicle):
+  def __init__(self, plate_number, capacity, barangay):
+    super().__init__(plate_number, capacity)
+    self.__barangay = barangay
+
+  def compute_fare(self, distance_km):
+    fare = 0
+    if distance_km > 2:
+      fare += 20
+      for i in range(int(distance_km) - 2):
+        fare += 5
+    else:
+      fare = 20
+    return fare
+
+  def get_barangay(self):
+    return self.__barangay
+
+  def set_barangay(self, barangay):
+    self.__barangay = barangay
+
+  def describe(self):
+    return f"Tricycle {self.get_plate_number()} | Barangay: {self.get_barangay()} | Seats: {self.get_capacity()}"
+  
+# ===== Test code (Part 6 only) =====  
