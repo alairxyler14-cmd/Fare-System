@@ -82,3 +82,5 @@ class Tricycle(Vehicle):
     return f"Tricycle {self.get_plate_number()} | Barangay: {self.get_barangay()} | Seats: {self.get_capacity()}"
   
 # ===== Test code (Part 6 only) =====  
+
+# HI SIR: It wasn't specified to commit the test code, so instead, you have to download it and paste it yourself, plus, we wouldn't want to litter public code with test code.
